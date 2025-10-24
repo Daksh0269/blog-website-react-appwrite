@@ -8,7 +8,7 @@ import authService from '../appwrite/Auth';
 import { useForm } from 'react-hook-form';
 import { useDispatch } from 'react-redux';
 
-function Login() {
+function authLogin() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const [error, setError] = useState(null);
@@ -24,6 +24,7 @@ function Login() {
                 if (userData) {
                     dispatch(authLogin({ userData }));
                     navigate("/");
+                    
                 } else {
                     setError("Failed to fetch user data.");
                 }
